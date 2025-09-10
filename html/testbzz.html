@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Logo BZZ Neon</title>
+    <style>
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Letra B maior */
+        .b {
+            font-family: Arial, sans-serif;
+            font-size: 140px;
+            font-weight: 900;
+            color: #fff;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s ease, color 0.4s ease, text-shadow 0.4s ease;
+        }
+
+        /* Z estilizados */
+        .z {
+            font-family: Arial, sans-serif;
+            font-size: 100px;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 2px #00ffff;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s ease, color 0.4s ease, text-shadow 0.4s ease;
+        }
+
+        /* B amarelo neon */
+        .b:hover {
+            color: #ffffff;
+            transform: scale(1.15);
+            text-shadow: 0 0 10px #f5f5f5,
+                0 0 20px #e0e0e0,
+                0 0 40px #c5c5c5;
+        }
+
+        /* Z rosa neon */
+        .z:hover {
+            -webkit-text-stroke: 2px #00ffff;
+            transform: scale(1.15);
+            text-shadow: 0 0 10px #00ffff,
+                0 0 20px #33ffe4,
+                0 0 40px #66fff7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="logo">
+        <span class="b">B</span>
+        <span class="z">Z</span>
+        <span class="z">Z</span>
+    </div>
+</body>
+
+</html>

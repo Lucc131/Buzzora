@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Logo BZZ</title>
+  <style>
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .logo {
+      position: relative;
+      font-family: Arial, sans-serif;
+      font-size: 100px;
+      font-weight: 900;
+      display: flex;
+      gap: 5px;
+      cursor: default;
+      color: #fff;
+    }
+
+    /* Letras */
+    .logo .b { color: #fff; }
+    .logo .z { color: transparent; -webkit-text-stroke: 2px #00ffff; }
+
+    /* Hover em todo o conjunto */
+    .logo:hover .b {
+      color: #ffffff;
+      transform: scale(1.2);
+      transition: 0.3s ease;
+    }
+    .logo:hover .z {
+      -webkit-text-stroke: 2px #00ffff;
+      transform: scale(1.2);
+      transition: 0.3s ease;
+    }
+
+    /* Efeito de desenho */
+    .button__drow1,
+    .button__drow2 {
+      position: absolute;
+      z-index: -1;
+      border-radius: 16px;
+      transform-origin: 16px 16px;
+      background: #ffffff;
+    }
+    .button__drow1 {
+      top: -40px;
+      left: 60px;
+      width: 32px;
+      height: 0;
+      transform: rotate(30deg);
+    }
+    .button__drow2 {
+      top: 120px;
+      left: 120px;
+      width: 32px;
+      height: 0;
+      transform: rotate(-127deg);
+    }
+    .button__drow1::before,
+    .button__drow1::after,
+    .button__drow2::before,
+    .button__drow2::after {
+      content: "";
+      position: absolute;
+      border-radius: 16px;
+      background: #ffffff;
+    }
+    .button__drow1::before {
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 32px;
+      transform-origin: 16px 16px;
+      transform: rotate(-60deg);
+    }
+    .button__drow1::after {
+      top: -10px;
+      left: 45px;
+      width: 0;
+      height: 32px;
+      transform-origin: 16px 16px;
+      transform: rotate(69deg);
+    }
+    .button__drow2::before {
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 32px;
+      transform-origin: 16px 16px;
+      transform: rotate(-146deg);
+    }
+    .button__drow2::after {
+      bottom: 26px;
+      left: -40px;
+      width: 0;
+      height: 32px;
+      transform-origin: 16px 16px;
+      transform: rotate(-262deg);
+    }
+
+    /* Animação dispara só no hover do conjunto */
+    .logo:hover .button__drow2 {
+      animation: drow4 linear 0.06s 0.2s forwards;
+    }
+    .logo:hover .button__drow2::before {
+      animation: drow3 linear 0.01s 0.26s forwards;
+    }
+    .logo:hover .button__drow2::after {
+      animation: drow5 linear 0.06s 0.32s forwards;
+    }
+
+    @keyframes drow1 { from { height: 0; } to { height: 100px; } }
+    @keyframes drow2 { from { width: 0; opacity: 0; } to { width: 120px; opacity: 1; } }
+    @keyframes drow3 { from { width: 0; } to { width: 80px; } }
+    @keyframes drow4 { from { height: 0; } to { height: 120px; } }
+    @keyframes drow5 { from { width: 0; } to { width: 124px; } }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <span class="b">B</span>
+    <span class="z">Z</span>
+    <span class="z">Z</span>
+    <div class="button__drow1"></div>
+    <div class="button__drow2"></div>
+  </div>
+</body>
+</html>

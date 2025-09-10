@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reddit Clone</title>
+    <link rel="stylesheet" href="/css/buzzora.css">
+    <link rel="stylesheet" href="/css/test.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="b">B</span>
+                    <span class="z">Z</span>
+                    <span class="z">Z</span>
+                </div>
+                <div class="search-container">
+                    <input type="text" placeholder="Buscar no buzzora" class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn-icon" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu-container">
+
+                    <!--Primeiro acesso-->
+                    <nav class="sign-in-up">
+                        <button class="sign" id="sign" onclick="sessionPlace()"><span>Entrar</span></button>
+                    </nav>
+
+
+
+
+
+
+
+                    <!--Já acessado-->
+                    <!--<div class="user-menu" id="userMenuToggle">
+                        <img src="/imgs/userdefault.png" alt="User" class="user-avatar">
+                        <span class="username">usuário123</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+
+
+
+                    <nav class="dropdown-menu" id="userDropdown">
+                        <ul>
+                            <li><i class="fas fa-cog"></i> Configurações</li>
+                            <li><i class="fas fa-bookmark"></i> Itens salvos</li>
+                            <li><i class="fas fa-user"></i> Conta</li>
+                            <li><i class="fas fa-sign-out-alt"></i> Sair</li>
+                        </ul>
+                    </nav> -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Comunidades Populares</h3>
+                <div class="community-list" id="community-list">
+                    <!-- Comunidades serão inseridas via JavaScript -->
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Regras</h3>
+                <div class="rules">
+                    <p>1. Seja respeitoso</p>
+                    <p>2. Sem spam</p>
+                    <p>3. Conteúdo apropiado</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Feed Header -->
+            <div class="feed-header">
+                <div class="feed-tabs">
+                    <button class="tab-btn active" data-tab="hot">
+                        <i class="fas fa-fire"></i>
+                        Populares
+                    </button>
+                    <button class="tab-btn" data-tab="new">
+                        <i class="fas fa-certificate"></i>
+                        Novos
+                    </button>
+                    <button class="tab-btn" data-tab="top">
+                        <i class="fas fa-chart-line"></i>
+                        Top
+                    </button>
+                </div>
+                <div class="view-options">
+                    <button class="btn-icon view-btn active" data-view="card">
+                        <i class="fas fa-th-large"></i>
+                    </button>
+                    <button class="btn-icon view-btn" data-view="compact">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Post Feed -->
+            <div class="post-feed" id="post-feed">
+                <!-- Posts serão inseridos via JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para comentários -->
+    <div class="modal" id="comments-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Comentários</h2>
+                <button class="modal-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="post-detail" id="modal-post">
+                    <!-- Post detalhado será inserido aqui -->
+                </div>
+                <div class="comment-form">
+                    <textarea placeholder="Adicione um comentário..." id="comment-input"></textarea>
+                    <button class="btn-primary" id="add-comment">Comentar</button>
+                </div>
+                <div class="comments-section" id="comments-section">
+                    <!-- Comentários serão inseridos aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--Appears-->
+
+
+    <!-- Overlay que cobre a tela e inclui o formulário -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-container" id="loginContainer" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <h2 id="loginTitle">Bem-vindo de volta</h2>
+            <form>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="email@exemplo.com" />
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" placeholder="Sua senha" />
+                </div>
+
+                <div class="divider"><span>ou</span></div>
+
+                <div class="social-login">
+                    <button type="button">
+                        Entrar com o Google
+                    </button>
+                </div>
+
+                <div class="login-actions">
+                    <button type="submit">Entrar</button>
+                </div>
+
+                <div class="signup-link">
+                    Não tem uma conta? <a href="#">Cadastre-se</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!--Rodapé-->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section about">
+                <h3>buzzora</h3>
+                <p>Uma plataforma para descobrir, compartilhar e discutir os melhores conteúdos da internet.</p>
+            </div>
+            <div class="footer-section links">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="#">Ajuda</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-section social">
+                <h4>Nos siga</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 buzzora. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+
+
+
+
+
+    <script src="/js/buzzora.js"></script>
+</body>
+
+</html>
